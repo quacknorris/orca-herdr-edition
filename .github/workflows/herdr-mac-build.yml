@@ -1,0 +1,138 @@
+name: Herdr edition macOS build
+
+# Fork-only: unsigned (ad-hoc) arm64 build of Orca · Herdr edition. No Apple secrets, no notarization,
+# no R2 mirrors, no cross-repo publishing. Upstream workflows stay untouched (disabled in fork settings).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [herdr]
+    tags: ['herdr-v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: herdr-mac-build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ORCA_BACKGROUND_LAUNCH: '1'
+  NODE_OPTIONS: --max-old-space-size=4096
+  # No Developer ID: electron-builder must not look for one in the keychain.
+  CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+jobs:
+  build-mac:
+    runs-on: macos-14
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/setup@v2
+        with:
+          install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: package.json
+          check-latest: true
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            mobile/pnpm-lock.yaml
+
+      - name: Cache electron-builder downloads
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/Library/Caches/electron
+            ~/Library/Caches/electron-builder
+          key: herdr-electron-builder-mac-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            herdr-electron-builder-mac-
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --cpu=current,arm64
+
+      # Inlined from .github/actions/install-mobile-dependencies so this workflow stays self-contained.
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: pnpm install --frozen-lockfile
+
+      - name: Build app
+        run: pnpm build:release
+
+      - name: Package (ad-hoc signed, not notarized)
+        run: |
+          set -euo pipefail
+          node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs darwin-arm64
+          node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron
+          # identity "-" = ad-hoc signature: arm64 macOS refuses to run fully unsigned binaries.
+          pnpm exec electron-builder --config config/electron-builder.config.cjs \
+            --mac dmg zip --arm64 --publish never \
+            -c.mac.identity=- -c.mac.notarize=false -c.mac.hardenedRuntime=false \
+            -c.dmg.artifactName='orca-herdr-macos-${arch}.${ext}' \
+            -c.mac.artifactName='orca-herdr-macos-${arch}.${ext}'
+
+      - name: Verify ad-hoc signature
+        run: codesign --verify --deep --strict dist/mac-arm64/Orca.app && codesign -dv dist/mac-arm64/Orca.app
+
+      - name: Upload app
+        uses: actions/upload-artifact@v7
+        with:
+          name: orca-herdr-macos-arm64
+          path: |
+            dist/*.dmg
+            dist/*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+      # Smoke: launch the packaged app hidden, wait for the window, screenshot the sidebar in dark and light.
+      - name: Install Playwright driver
+        run: pnpm exec playwright --version
+
+      - name: Smoke screenshots
+        env:
+          ORCA_HERDR_APP: dist/mac-arm64/Orca.app/Contents/MacOS/Orca
+          ORCA_HERDR_SHOTS: herdr-smoke
+        run: node .github/herdr/smoke-screenshot.mjs
+
+      - name: Upload smoke screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: herdr-smoke-screenshots
+          path: herdr-smoke
+          if-no-files-found: warn
+          retention-days: 14
+
+  release:
+    needs: build-mac
+    if: startsWith(github.ref, 'refs/tags/herdr-v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download app
+        uses: actions/download-artifact@v8
+        with:
+          name: orca-herdr-macos-arm64
+          path: dist
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" --repo "$REPO" --title "Orca · Herdr edition $TAG" \
+            --notes "Unsigned (ad-hoc) arm64 build. First launch: right-click Orca.app → Open. Auto-update is disabled in this edition; see README-HERDR.md." \
+            dist/*.dmg dist/*.zip
