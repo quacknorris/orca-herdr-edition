@@ -28,6 +28,7 @@ import { useSidebarProjectDrop } from './project-admission/drop/useSidebarProjec
 import { useWorkspaceBoardPanel } from './workspace-board/surface/useWorkspaceBoardPanel'
 import { useWorkspaceRevealBodyRedirect } from './worktree-list/navigation/use-workspace-reveal-body-redirect'
 import { resolveLeftSidebarStyleVariables } from '@/app-shell/appearance/left-sidebar-appearance'
+import * as Herdr from './herdr/herdr-sidebar-slots'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { SidebarActivityBody } from './sidebar-activity-body'
 import { LocalGitToolchainScanBanner } from '../repo/toolchain/LocalGitToolchainScanBanner'
@@ -151,6 +152,7 @@ function Sidebar({
   const activeModal = useAppStore((s) => s.activeModal)
   const statusBarVisible = useAppStore((s) => s.statusBarVisible)
   const leftSidebarStyle = useMemo(() => resolveLeftSidebarStyleVariables(settings), [settings])
+  const herdr = Herdr.useSidebarStyle() === 'herdr'
   const { dropOwnerRef, dropHandlers, affordance } = useSidebarProjectDrop()
   const {
     workspaceBoardOpen,
@@ -278,6 +280,7 @@ function Sidebar({
               <WorktreeCardsIntroNotice />
             </>
           )}
+          {herdr && !projectsCollapsed ? <Herdr.MachineRows /> : null}
           <SidebarProjectsListSlot botsShown={botsShown} collapsed={projectsCollapsed}>
             <WorktreeList
               scrollOffsetRef={worktreeScrollOffsetRef}
@@ -312,6 +315,7 @@ function Sidebar({
           // Lets the app-rail shell fill the content panel's rounded corners with the tint (main.css).
           data-sidebar-tinted={leftSidebarStyle ? '' : undefined}
           id={WORKSPACE_LIST_REGION_ID}
+          data-sidebar-style={herdr ? 'herdr' : undefined}
           className="relative min-h-0 flex-shrink-0 bg-worktree-sidebar flex flex-col overflow-hidden"
           style={leftSidebarStyle}
           // Hidden rows stay mounted but out of the tab order, pointer and accessibility tree.
@@ -341,6 +345,7 @@ function Sidebar({
 
               {/* mt-auto keeps the toolbar at the bottom when both sections are folded and nothing grows. */}
               <div className="relative mt-auto shrink-0">
+                {herdr && sidebarBody !== 'agents' ? <Herdr.AgentsSection /> : null}
                 <SetupScriptPromptCard />
 
                 <SidebarToolbar
@@ -349,6 +354,7 @@ function Sidebar({
                   workspaceBoardDragPreviewOpen={workspaceBoardDragPreviewOpen}
                   onWorkspaceBoardToggle={toggleWorkspaceBoard}
                 />
+                {herdr ? <Herdr.StatusBar /> : null}
               </div>
             </>
           )}
