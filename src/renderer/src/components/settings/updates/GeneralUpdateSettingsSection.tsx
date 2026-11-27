@@ -142,8 +142,8 @@ export function GeneralUpdateSettingsSection({
           'Check for updates'
         )}
         description={t(
-          'auto.components.settings.GeneralUpdateSettingsSection.ceb579abaf',
-          'Check for app updates and install a newer Orca version.'
+          'herdr.settings.updates.disabled',
+          'Automatic updates are off in the Herdr edition; install new builds from the fork releases.'
         )}
         keywords={['about', 'update', 'version', 'release notes', 'download']}
       >
