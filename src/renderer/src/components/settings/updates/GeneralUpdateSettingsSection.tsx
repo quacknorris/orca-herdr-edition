@@ -23,6 +23,7 @@ import { useNow } from '@/lib/window-activity/use-now'
 import { isDelayedUpdatePending } from '../../../../../shared/updater/update-delay'
 import { getReleaseNotesUrlForVersion } from '../../../../../shared/updater/release-channel'
 import { openAppHttpLinkFromAnchor } from '@/lib/browser/navigation/app-http-link-open'
+import { formatHerdrEditionVersion } from '../../../../../shared/herdr-edition/herdr-edition'
 
 export function GeneralUpdateSettingsSection({
   children
@@ -104,18 +105,14 @@ export function GeneralUpdateSettingsSection({
           'Check for updates'
         )}
         description={t(
-          'auto.components.settings.GeneralUpdateSettingsSection.ceb579abaf',
-          'Check for app updates and install a newer Orca version.'
+          'herdr.settings.updates.disabled',
+          'Automatic updates are off in the Herdr edition; install new builds from the fork releases.'
         )}
         keywords={['about', 'update', 'version', 'release notes', 'download']}
         className="space-y-3 py-3"
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="text-sm">
-            {t('settings.general.about.version', 'Orca {{version}}', {
-              version: appVersion ?? '…'
-            })}
-          </span>
+          <span className="text-sm">{formatHerdrEditionVersion(appVersion ?? '…')}</span>
           <Button
             variant="outline"
             size="sm"
