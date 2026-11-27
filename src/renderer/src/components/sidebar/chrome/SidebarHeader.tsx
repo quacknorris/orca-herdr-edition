@@ -20,6 +20,7 @@ const LazyAgentsSidebarIntroPopoverContent = lazyWithRetry(
     })),
   { reloadKey: 'agents-sidebar-intro-popover-content' }
 )
+import { useSidebarStyle } from '../herdr/sidebar-style'
 
 type SidebarHeaderProps = {
   /** Rail on: Activity opens from the rail, so the header has no bell and is titled Activity while it shows. */
@@ -66,8 +67,11 @@ const SidebarHeader = React.memo(function SidebarHeader({
   )
   const toggleCollapsedGroup = useAppStore((s) => s.toggleCollapsedGroup)
   const inboxShowing = activityInbox && agentsViewActive
+  const herdr = useSidebarStyle() === 'herdr'
   const sidebarTitle = inboxShowing
     ? t('appRail.activity', 'Activity')
+    : herdr
+      ? t('herdr.sidebar.spaces', 'Spaces')
     : groupBy === 'repo'
       ? t('dashboard.sidebar.projects', 'Projects')
       : t('dashboard.sidebar.workspaces', 'Workspaces')
