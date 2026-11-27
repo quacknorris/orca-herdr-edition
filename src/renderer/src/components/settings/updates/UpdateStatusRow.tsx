@@ -13,6 +13,7 @@ import { openAppHttpLinkFromAnchor } from '@/lib/browser/navigation/app-http-lin
 import { cn } from '@/lib/class-names'
 import { getReleaseNotesUrlForVersion } from '../../../../../shared/updater/release-channel'
 import type { UpdateStatus } from '../../../../../shared/updater/update-status-types'
+import { formatHerdrEditionVersion } from '../../../../../shared/herdr-edition/herdr-edition'
 import { formatUpdateDelayDate } from './update-delay-copy'
 import type { UpdateStatusLine, UpdateStatusRowModel } from './update-status-row-model'
 import { UpdateStatusDetails } from './UpdateStatusDetails'
@@ -161,7 +162,7 @@ export function UpdateStatusRow({
           )}
         >
           <span className="shrink-0">
-            {t('settings.general.about.version', 'Orca {{version}}', { version: version.semver })}
+            {formatHerdrEditionVersion(version.semver)}
           </span>
           {version.suffix ? <span className="min-w-0 truncate">{version.suffix}</span> : null}
         </div>
