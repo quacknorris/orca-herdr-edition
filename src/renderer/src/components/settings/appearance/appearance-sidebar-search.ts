@@ -25,7 +25,9 @@ export const getLeftSidebarAppearanceEntry = createLocalizedCatalog((): Settings
     ...translateSearchKeyword(
       'auto.components.settings.appearance.search.leftSidebarAppearance.tint',
       'tint'
-    )
+    ),
+    ...translateSearchKeyword('herdr.settings.sidebarStyle.keyword', 'herdr'),
+    ...translateSearchKeyword('herdr.settings.sidebarStyle.keywordStyle', 'style')
   ]
 }))
 
