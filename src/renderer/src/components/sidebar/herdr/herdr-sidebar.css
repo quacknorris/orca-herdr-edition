@@ -376,7 +376,7 @@
   align-items: center;
   gap: 16px;
   height: 28px;
-  padding: 0 14px;
+  padding: 0 12px;
   overflow: hidden;
   border-top: 1px solid var(--herdr-line);
   font-size: 11.8px;
@@ -388,6 +388,10 @@
   min-width: 0;
   align-items: center;
   gap: 6px;
+}
+/* Machine and branch truncate first; the agent counts always stay readable. */
+[data-sidebar-style='herdr'] .herdr-statusbar-item[data-herdr-statusbar-agents] {
+  flex: none;
 }
 [data-sidebar-style='herdr'] .herdr-statusbar-needs {
   color: var(--herdr-needs-you);
