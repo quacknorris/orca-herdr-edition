@@ -26,6 +26,7 @@ import {
 } from './appearance-usage-percentage-search'
 
 import { LeftSidebarAppearanceSetting } from './LeftSidebarAppearanceSetting'
+import { SidebarStyleSetting } from '@/components/sidebar/herdr/SidebarStyleSetting'
 import { getStatusBarUsageFormatEntry } from './appearance-status-bar-usage-format-search'
 import { StatusBarUsageFormatSetting } from './StatusBarUsageFormatSetting'
 
@@ -147,6 +148,7 @@ export function AppearanceWindowSidebarSection({
         className="space-y-2"
         forceVisible={forceVisiblePrimary}
       >
+        <SidebarStyleSetting settings={settings} updateSettings={updateSettings} />
         <LeftSidebarAppearanceSetting settings={settings} updateSettings={updateSettings} />
       </SearchableSetting>
 
