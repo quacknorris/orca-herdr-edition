@@ -1,0 +1,14 @@
+Orca · Herdr edition
+====================
+
+This fork of Orca (https://github.com/stablyai/orca) restyles the left sidebar after the
+default look of Herdr (https://herdr.dev).
+
+Herdr is licensed under the Apache License, Version 2.0. The Herdr edition's sidebar design
+tokens (colors, sizes and spacing in
+src/renderer/src/components/sidebar/herdr/herdr-sidebar.css) and its layout of machine rows,
+status-grouped agents and a bottom status bar come from Herdr's default sidebar and the
+herdr.dev site's replica styles. No Herdr source code is bundled; Herdr's license text is
+available at https://www.apache.org/licenses/LICENSE-2.0.
+
+Orca itself remains under its own license; see LICENSE.
