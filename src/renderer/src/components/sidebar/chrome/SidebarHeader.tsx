@@ -12,6 +12,7 @@ import { Bell } from 'lucide-react'
 import { cn } from '@/lib/class-names'
 import { lazyWithRetry } from '@/app-shell/startup/lazy-with-retry'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
+import { useSidebarStyle } from '../herdr/sidebar-style'
 
 const LazyAgentsSidebarIntroPopoverContent = lazyWithRetry(
   () =>
@@ -72,8 +73,11 @@ const SidebarHeader = React.memo(function SidebarHeader({
   )
   const toggleCollapsedGroup = useAppStore((s) => s.toggleCollapsedGroup)
   const inboxShowing = activityInbox && agentsViewActive
+  const herdr = useSidebarStyle() === 'herdr'
   const sidebarTitle = inboxShowing
     ? t('appRail.activity', 'Activity')
+    : herdr
+      ? t('herdr.sidebar.spaces', 'Spaces')
     : groupBy === 'repo'
       ? t('dashboard.sidebar.projects', 'Projects')
       : t('dashboard.sidebar.workspaces', 'Workspaces')
