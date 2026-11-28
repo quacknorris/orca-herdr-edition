@@ -1477,8 +1477,7 @@
         "title": "Tabs"
       },
       "about": {
-        "title": "Orca-Updates",
-        "version": "Orca {{version}}"
+        "title": "Orca-Updates"
       },
       "inlineBlameTitle": "Inline-Git-Blame",
       "inlineBlameDescription": "Am Ende der Zeile anzeigen, wer die Zeile am Cursor zuletzt geändert hat und wann.",
@@ -9731,7 +9730,6 @@
         },
         "GeneralUpdateSettingsSection": {
           "02dc082e70": "Der Update-Download konnte nicht gestartet werden.",
-          "ceb579abaf": "Nach App-Updates suchen und eine neuere Orca-Version installieren.",
           "6d27bd46e3": "Nach Updates suchen",
           "externallyManagedVersionAvailable": "Version {{version}} ist verfügbar. Aktualisiere Orca über die Paketverwaltung deines Systems. Orca kann diese Version nicht selbst installieren."
         },

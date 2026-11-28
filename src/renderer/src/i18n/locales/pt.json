@@ -2560,8 +2560,7 @@
         "title": "Abas"
       },
       "about": {
-        "title": "Atualizações do Orca",
-        "version": "Orca {{version}}"
+        "title": "Atualizações do Orca"
       },
       "inlineBlameTitle": "Git blame em linha",
       "inlineBlameDescription": "Mostrar no fim da linha quem alterou por último a linha do cursor e quando.",
@@ -8848,7 +8847,6 @@
         },
         "GeneralUpdateSettingsSection": {
           "02dc082e70": "Não foi possível iniciar o download da atualização.",
-          "ceb579abaf": "Verifica atualizações do app e instala uma versão mais recente do Orca.",
           "6d27bd46e3": "Verificar Atualizações",
           "externallyManagedVersionAvailable": "A versão {{version}} está disponível. Atualize o Orca pelo gerenciador de pacotes do sistema. O Orca não pode instalar essa versão por conta própria."
         },
