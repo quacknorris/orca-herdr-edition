@@ -7,10 +7,7 @@ import { findWorktreeById } from '@/store/github/refresh/worktree-refresh'
 import { activityThreadStatusId } from '@/components/activity/threads/activity-thread-presentation'
 import { useAllAgentPaneThreads } from '@/components/activity/threads/use-agent-pane-threads'
 import { branchDisplayName } from '../workspace-card/identity/worktree-branch-display'
-import {
-  getSettingsFocusedExecutionHostId,
-  getWorktreeExecutionHostId
-} from '../../../../../shared/execution-host/execution-host'
+import { getWorktreeExecutionHostId } from '../../../../../shared/execution-host/execution-host'
 import { groupHerdrAgents, summarizeHerdrStatusBar } from './herdr-sidebar-model'
 import { useHerdrMachines } from './use-herdr-machines'
 
@@ -25,11 +22,7 @@ export function HerdrStatusBar(): React.JSX.Element {
       return ''
     }
     const repo = s.repos.find((r) => r.id === worktree.repoId)
-    const hostId = getWorktreeExecutionHostId(
-      worktree,
-      repo,
-      getSettingsFocusedExecutionHostId(s.settings)
-    )
+    const hostId = getWorktreeExecutionHostId(worktree, repo)
     return `${hostId}\n${worktree.branch ? branchDisplayName(worktree.branch) : ''}`
   })
   const active = useMemo(() => {
