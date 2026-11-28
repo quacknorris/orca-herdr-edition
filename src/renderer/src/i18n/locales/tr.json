@@ -1777,8 +1777,7 @@
         "skillTitle": "Ajanlar için Orca becerisi"
       },
       "about": {
-        "title": "Orca Güncellemeleri",
-        "version": "Orca {{version}}"
+        "title": "Orca Güncellemeleri"
       },
       "inlineBlameTitle": "Satır içinde Git blame",
       "diffFileEncoding": "Dosya kodlaması",
@@ -9793,7 +9792,6 @@
         },
         "GeneralUpdateSettingsSection": {
           "02dc082e70": "Güncelleme indirmesi başlatılamadı.",
-          "ceb579abaf": "Uygulama güncellemelerini kontrol edin ve daha yeni bir Orca sürümü yükleyin.",
           "6d27bd46e3": "Güncellemeleri Kontrol Et",
           "externallyManagedVersionAvailable": "{{version}} sürümü kullanılabilir. Orca bu sürümü kendi başına yükleyemediği için sistem paket yöneticisini kullanarak güncelleyin."
         },
