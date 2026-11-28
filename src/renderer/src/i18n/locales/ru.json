@@ -2184,8 +2184,7 @@
         "title": "Вкладки"
       },
       "about": {
-        "title": "Обновления Orca",
-        "version": "Orca {{version}}"
+        "title": "Обновления Orca"
       },
       "inlineBlameTitle": "Встроенный git blame",
       "diffFileEncoding": "Кодировка файлов",
@@ -10564,7 +10563,6 @@
         },
         "GeneralUpdateSettingsSection": {
           "02dc082e70": "Не удалось начать загрузку обновления.",
-          "ceb579abaf": "Проверьте обновления приложения и установите новую версию Orca.",
           "6d27bd46e3": "Проверить наличие обновлений",
           "externallyManagedVersionAvailable": "Доступна версия {{version}}. Обновите Orca через системный менеджер пакетов. Orca не может установить эту версию самостоятельно."
         },
