@@ -103,11 +103,20 @@ export function createFixturePageRunner(baseUrl, browserPromise) {
       const clip = await worker.page.evaluate(() =>
         JSON.parse(document.documentElement.dataset.fixtureClip ?? 'null')
       )
+      // The app CSS pins body to 100dvh, so a fixture taller than the viewport needs a taller one.
+      const viewport = worker.page.viewportSize()
+      const clipBottom = clip ? Math.ceil(clip.y + clip.height) : 0
+      if (viewport && clipBottom > viewport.height) {
+        await worker.page.setViewportSize({ width: viewport.width, height: clipBottom })
+      }
       await (clip
         ? worker.page.screenshot({ path, clip, animations: 'disabled' })
         : worker.page
             .locator('#component-fixture-frame')
             .screenshot({ path, animations: 'disabled' }))
+      if (viewport && clipBottom > viewport.height) {
+        await worker.page.setViewportSize(viewport)
+      }
       return { id, theme, path, ms: Math.round(performance.now() - startedAt), pageErrors }
     })
   }
