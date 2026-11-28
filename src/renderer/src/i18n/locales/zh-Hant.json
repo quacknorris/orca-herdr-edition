@@ -2209,8 +2209,7 @@
         "title": "分頁"
       },
       "about": {
-        "title": "關於",
-        "version": "Orca {{version}}"
+        "title": "關於"
       },
       "inlineBlameTitle": "行內 git blame",
       "inlineBlameDescription": "在游標所在行的行尾顯示最後修改這一行的人與時間。",
@@ -9529,7 +9528,6 @@
         "GeneralUpdateSettingsSection": {
           "8a52ca1d02": "發行說明",
           "02dc082e70": "無法開始更新下載。",
-          "ceb579abaf": "檢查應用程式更新並安裝較新的 Orca 版本。",
           "bd79d412f0": "更新檢查失敗。{{value0}}",
           "b9ad70c30d": "更新錯誤。{{value0}}",
           "f40d88390d": "你使用的是最新版本。",
