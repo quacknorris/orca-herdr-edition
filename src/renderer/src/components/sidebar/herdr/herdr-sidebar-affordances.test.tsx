@@ -107,7 +107,10 @@ it('keeps the sleeping dim and offers Pin on an unpinned sleeping Herdr row', ()
 
 it('never hides upstream sidebar content from the Herdr stylesheet', () => {
   const css = readFileSync(join(__dirname, 'herdr-sidebar.css'), 'utf8')
-  expect(css).not.toMatch(/display:\s*none|visibility:\s*hidden|opacity:\s*0[;\s]/)
+  const utilities = readFileSync(join(__dirname, 'herdr-utilities.css'), 'utf8')
+  for (const sheet of [css, utilities]) {
+    expect(sheet).not.toMatch(/display:\s*none|visibility:\s*hidden|opacity:\s*0[;\s]/)
+  }
   // Every rule is scoped, so the Orca style renders exactly as upstream.
   const selectors = css
     .replace(/\/\*[\s\S]*?\*\//g, '')
