@@ -1353,8 +1353,7 @@
         "title": "탭"
       },
       "about": {
-        "title": "정보",
-        "version": "Orca {{version}}"
+        "title": "정보"
       },
       "inlineBlameTitle": "인라인 Git blame",
       "inlineBlameDescription": "커서가 있는 줄을 마지막으로 변경한 사람과 시점을 줄 끝에 표시합니다.",
@@ -8920,7 +8919,6 @@
         "GeneralUpdateSettingsSection": {
           "8a52ca1d02": "릴리스 노트",
           "02dc082e70": "업데이트 다운로드를 시작할 수 없습니다.",
-          "ceb579abaf": "앱 업데이트를 확인하고 최신 Orca 버전을 설치하세요.",
           "bd79d412f0": "업데이트 확인에 실패했습니다. {{value0}}",
           "b9ad70c30d": "업데이트 오류입니다. {{value0}}",
           "f40d88390d": "최신 버전을 사용 중입니다.",

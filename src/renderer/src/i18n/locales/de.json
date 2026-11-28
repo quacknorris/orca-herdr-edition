@@ -1474,8 +1474,7 @@
         "title": "Tabs"
       },
       "about": {
-        "title": "Info",
-        "version": "Orca {{version}}"
+        "title": "Info"
       },
       "inlineBlameTitle": "Inline-Git-Blame",
       "inlineBlameDescription": "Am Ende der Zeile anzeigen, wer die Zeile am Cursor zuletzt geändert hat und wann.",
@@ -9700,7 +9699,6 @@
         "GeneralUpdateSettingsSection": {
           "8a52ca1d02": "Versionshinweise",
           "02dc082e70": "Der Update-Download konnte nicht gestartet werden.",
-          "ceb579abaf": "Nach App-Updates suchen und eine neuere Orca-Version installieren.",
           "bd79d412f0": "Suche nach Updates fehlgeschlagen. {{value0}}",
           "b9ad70c30d": "Update-Fehler. {{value0}}",
           "f40d88390d": "Die neueste Version ist installiert.",

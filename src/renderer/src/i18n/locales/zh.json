@@ -996,8 +996,7 @@
         "title": "标签页"
       },
       "about": {
-        "title": "关于",
-        "version": "Orca {{version}}"
+        "title": "关于"
       },
       "inlineBlameTitle": "行内 Git blame",
       "inlineBlameDescription": "在行尾显示光标所在行的最后修改者和修改时间",
@@ -8805,7 +8804,6 @@
         "GeneralUpdateSettingsSection": {
           "8a52ca1d02": "发行说明",
           "02dc082e70": "无法开始更新下载",
-          "ceb579abaf": "检查应用程序更新并安装较新的 Orca 版本",
           "bd79d412f0": "更新检查失败，{{value0}}",
           "b9ad70c30d": "更新错误，{{value0}}",
           "f40d88390d": "你使用的是最新版本",
