@@ -10,13 +10,13 @@ import { useAppStore } from '@/store'
 import { getDefaultSettings } from '../../../../../shared/orca-profiles/constants'
 import { WORKTREE_CARD_PROPERTIES } from '../../../../../shared/worktree/row-display/card-properties'
 import WorktreeCard from '../workspace-card/surface/WorktreeCard'
-import { getWorkspaceReferenceRequest } from '../workspace-card/review/workspace-reference-details'
 import {
   FIXTURE_REPO,
   makeWorktree,
   seedWorkspaces,
   type WorkspaceSeed
 } from '../worktree-card-slot-fixture-seeds'
+import { seedHerdrBranchReviews, type HerdrBranchReviewSeed } from './herdr-branch-review-seed'
 
 // The Herdr edition only restyles: Orca's rows must keep every affordance inside the Herdr scope.
 const NOW = Date.UTC(2026, 10, 27, 12)
@@ -37,51 +37,25 @@ afterEach(() => {
 
 function renderHerdrCard(
   seed: WorkspaceSeed,
-  opts: { isPinned?: boolean; mergedPr?: number } = {}
+  opts: { isPinned?: boolean; pr?: Omit<HerdrBranchReviewSeed, 'worktree'> } = {}
 ): HTMLElement {
   useAppStore.setState({ settings: getDefaultSettings('/home/test') })
   seedWorkspaces([seed], NOW)
-  const pr = opts.mergedPr
-  const worktree = {
-    ...makeWorktree(seed, NOW),
-    isPinned: opts.isPinned === true,
-    linkedItems: pr
-      ? [
-          {
-            provider: 'github' as const,
-            type: 'pr' as const,
-            number: pr,
-            url: `https://github.com/example/sample/pull/${pr}`
-          }
-        ]
-      : []
+  const worktree = { ...makeWorktree(seed, NOW), isPinned: opts.isPinned === true }
+  useAppStore.setState({ repos: [REPO], worktreeCardProperties: [...WORKTREE_CARD_PROPERTIES] })
+  if (opts.pr) {
+    seedHerdrBranchReviews(REPO, [{ worktree, ...opts.pr }], NOW)
   }
-  const hostedReviewCache = { ...useAppStore.getState().hostedReviewCache }
-  for (const item of worktree.linkedItems) {
-    hostedReviewCache[getWorkspaceReferenceRequest(item, worktree, REPO).key] = {
-      fetchedAt: NOW,
-      data: {
-        provider: 'github',
-        number: item.number,
-        title: 'Merged change',
-        url: item.url,
-        state: 'merged',
-        status: 'success',
-        updatedAt: new Date(NOW).toISOString(),
-        mergeable: 'MERGEABLE'
-      }
-    }
-  }
-  useAppStore.setState({
-    repos: [REPO],
-    hostedReviewCache,
-    worktreeCardProperties: [...WORKTREE_CARD_PROPERTIES]
-  })
   return render(
     <ConfirmationDialogContext.Provider value={declineConfirmation}>
       <TooltipProvider>
         <div data-sidebar-style="herdr">
-          <WorktreeCard worktree={worktree} repo={REPO} nativeDragEnabled={false} />
+          <WorktreeCard
+            worktree={worktree}
+            repo={REPO}
+            isActive={false}
+            nativeDragEnabled={false}
+          />
         </div>
       </TooltipProvider>
     </ConfirmationDialogContext.Provider>
@@ -95,7 +69,7 @@ function openCardMenu(container: HTMLElement): ReturnType<typeof within> {
   return within(screen.getByRole('menu'))
 }
 
-it('keeps the linked merged PR, the unread alert and the pin/sleep/delete menu on a Herdr row', () => {
+it('keeps the merged PR state, the unread alert and the pin/sleep/delete menu on a Herdr row', () => {
   const container = renderHerdrCard(
     {
       id: 'wt-merged',
@@ -103,14 +77,26 @@ it('keeps the linked merged PR, the unread alert and the pin/sleep/delete menu o
       agents: [{ agentType: 'claude', state: 'done', minutesAgo: 3 }],
       manualUnread: true
     },
-    { isPinned: true, mergedPr: 4821 }
+    { isPinned: true, pr: { number: 4821, state: 'merged' } }
   )
-  expect(within(container).getByText('Show 1 linked review or task')).toBeTruthy()
+  expect(container.textContent).toContain('PR: Merged')
   expect(container.querySelector('[data-worktree-unread-alert]')).not.toBeNull()
   const menu = openCardMenu(container)
   for (const name of [/^Sleep$/, /^Unpin$/, /^Mark Read$/, /^Delete/, /^Edit Details/]) {
     expect(menu.getByRole('menuitem', { name })).toBeTruthy()
   }
+})
+
+it('keeps the open PR state on a Herdr row', () => {
+  const container = renderHerdrCard(
+    {
+      id: 'wt-open',
+      name: 'open-work',
+      agents: [{ agentType: 'codex', state: 'done', minutesAgo: 3 }]
+    },
+    { pr: { number: 4830, state: 'open' } }
+  )
+  expect(container.textContent).toContain('PR checks: Passing')
 })
 
 it('keeps the sleeping dim and offers Pin on an unpinned sleeping Herdr row', () => {
