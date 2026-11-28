@@ -1571,8 +1571,7 @@
         "title": "Tabs"
       },
       "about": {
-        "title": "About",
-        "version": "Orca {{version}}"
+        "title": "About"
       },
       "inlineBlameTitle": "Inline git blame",
       "inlineBlameDescription": "Show who last changed the cursor line, and when, at the end of the line.",
@@ -9807,7 +9806,6 @@
         "GeneralUpdateSettingsSection": {
           "8a52ca1d02": "Release notes",
           "02dc082e70": "Could not start the update download.",
-          "ceb579abaf": "Check for app updates and install a newer Orca version.",
           "bd79d412f0": "Update check failed. {{value0}}",
           "b9ad70c30d": "Update error. {{value0}}",
           "f40d88390d": "You’re on the latest version.",
@@ -31841,6 +31839,44 @@
       "needAttention_other": "{{count}} need attention",
       "busy": "Busy",
       "busyOn": "Busy: {{names}}"
+    }
+  },
+  "herdr": {
+    "settings": {
+      "sidebarStyle": {
+        "keyword": "herdr",
+        "keywordStyle": "style",
+        "label": "Sidebar style",
+        "description": "Herdr draws the left sidebar with compact spaces, an Agents section and a status bar. Orca restores the upstream look.",
+        "herdr": "Herdr",
+        "orca": "Orca"
+      },
+      "updates": {
+        "disabled": "Automatic updates are off in the Herdr edition; install new builds from the fork releases."
+      }
+    },
+    "sidebar": {
+      "spaces": "Spaces"
+    },
+    "agents": {
+      "needsYou": "Needs you",
+      "working": "Working",
+      "done": "Done",
+      "idle": "Idle",
+      "title": "Agents",
+      "openActivity": "Open the full agents view",
+      "empty": "No agents running"
+    },
+    "machines": {
+      "online": "Online",
+      "offline": "Not connected",
+      "showAll": "Show workspaces on every machine",
+      "scope": "Show only workspaces on {{machine}}",
+      "thisComputer": "This computer"
+    },
+    "statusBar": {
+      "agents": "{{count}} agents",
+      "needsYou": "· {{count}} need you"
     }
   }
 }

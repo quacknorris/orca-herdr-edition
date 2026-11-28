@@ -1366,8 +1366,7 @@
         "title": "Pestañas"
       },
       "about": {
-        "title": "Acerca de",
-        "version": "Orca {{version}}"
+        "title": "Acerca de"
       },
       "inlineBlameTitle": "Git blame en línea",
       "inlineBlameDescription": "Muestra al final de la línea quién cambió por última vez la línea del cursor y cuándo.",
@@ -9080,7 +9079,6 @@
         "GeneralUpdateSettingsSection": {
           "8a52ca1d02": "Notas de la versión",
           "02dc082e70": "No se pudo iniciar la descarga de la actualización.",
-          "ceb579abaf": "Busca actualizaciones de la app e instala una versión más reciente de Orca.",
           "bd79d412f0": "No se pudo buscar actualizaciones. {{value0}}",
           "b9ad70c30d": "Error al actualizar. {{value0}}",
           "f40d88390d": "Estás en la última versión.",

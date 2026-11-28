@@ -1744,8 +1744,7 @@
         "title": "Onglets"
       },
       "about": {
-        "title": "À propos",
-        "version": "Orca {{version}}"
+        "title": "À propos"
       },
       "inlineBlameTitle": "Git blame en ligne",
       "inlineBlameDescription": "Afficher en fin de ligne qui a modifié en dernier la ligne du curseur, et quand.",
@@ -9452,7 +9451,6 @@
         "GeneralUpdateSettingsSection": {
           "8a52ca1d02": "Notes de version",
           "02dc082e70": "Impossible de démarrer le téléchargement de la mise à jour.",
-          "ceb579abaf": "Recherche les mises à jour de l'application et installe une version plus récente d'Orca.",
           "bd79d412f0": "Échec de la vérification des mises à jour. {{value0}}",
           "b9ad70c30d": "Erreur de mise à jour. {{value0}}",
           "f40d88390d": "Vous utilisez la dernière version.",

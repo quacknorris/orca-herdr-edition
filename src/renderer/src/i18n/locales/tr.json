@@ -1751,8 +1751,7 @@
         "skillTitle": "Ajanlar için Orca becerisi"
       },
       "about": {
-        "title": "Hakkında",
-        "version": "Orca {{version}}"
+        "title": "Hakkında"
       },
       "inlineBlameTitle": "Satır içinde Git blame",
       "inlineBlameDescription": "İmlecin bulunduğu satırı en son kimin, ne zaman değiştirdiğini satır sonunda göster.",
@@ -9685,7 +9684,6 @@
         "GeneralUpdateSettingsSection": {
           "8a52ca1d02": "Sürüm notları",
           "02dc082e70": "Güncelleme indirmesi başlatılamadı.",
-          "ceb579abaf": "Uygulama güncellemelerini kontrol edin ve daha yeni bir Orca sürümü yükleyin.",
           "bd79d412f0": "Güncelleme kontrolü başarısız oldu. {{value0}}",
           "b9ad70c30d": "Güncelleme hatası. {{value0}}",
           "f40d88390d": "En son sürümdesiniz.",
