@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { ChevronDown, Layers } from 'lucide-react'
 import { useAppStore } from '@/store'
 import { useTranslate } from '@/i18n/use-translate'
@@ -6,7 +6,9 @@ import type { Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
 import { AgentTypeIcon } from '@/components/agent/icons/agent-type-icon'
 import { activityThreadStatusId } from '@/components/activity/threads/activity-thread-presentation'
-import { useAgentPaneThreads } from '@/components/activity/threads/use-agent-pane-threads'
+import { useAllAgentPaneThreads } from '@/components/activity/threads/use-agent-pane-threads'
+import { collectHiddenChildAgentPaneKeys } from '@/components/activity/threads/activity-thread-child-agent'
+import { useNow } from '@/lib/window-activity/use-now'
 import type { AgentPaneThread } from '@/components/activity/threads/activity-thread-types'
 import { hasActivityThreadWorkspace } from '@/components/activity/thread-list/activity-thread-actions'
 import { useActivityThreadActionBindings } from '@/components/activity/thread-list/use-activity-thread-action-bindings'
@@ -22,15 +24,6 @@ import {
 import { HerdrStatusGlyph } from './HerdrStatusGlyph'
 
 const ELAPSED_TICK_MS = 30_000
-
-function useNow(): number {
-  const [now, setNow] = useState(() => Date.now())
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), ELAPSED_TICK_MS)
-    return () => window.clearInterval(id)
-  }, [])
-  return now
-}
 
 export function threadSince(thread: AgentPaneThread): number {
   return (
@@ -61,16 +54,20 @@ export function HerdrAgentsSection(): React.JSX.Element {
   const selectedPaneKey = useAppStore((s) =>
     s.activeWorktreeId ? getFocusedAgentPaneKeyForWorktree(s, s.activeWorktreeId) : null
   )
-  const { storeData, visibleThreads, markAllReadThreads } = useAgentPaneThreads({
-    query: '',
-    readFilter: 'all',
-    groupBy: 'status',
-    selectedPaneKey,
-    showChildAgents
-  })
+  // Why all threads: each agent routes by its own workspace owner, not by the Activity view's host scope.
+  const { storeData, allThreads } = useAllAgentPaneThreads()
+  const visibleThreads = useMemo(() => {
+    if (showChildAgents) {
+      return allThreads
+    }
+    const hidden = collectHiddenChildAgentPaneKeys(allThreads)
+    return allThreads.filter(
+      (thread) => !hidden.has(thread.paneKey) || thread.paneKey === selectedPaneKey
+    )
+  }, [allThreads, showChildAgents, selectedPaneKey])
   const actions = useActivityThreadActionBindings({
     visibleThreads,
-    markAllReadThreads,
+    markAllReadThreads: visibleThreads,
     acknowledgeAgents: storeData.acknowledgeAgents,
     unacknowledgeAgents: storeData.unacknowledgeAgents
   })
@@ -83,7 +80,7 @@ export function HerdrAgentsSection(): React.JSX.Element {
     [visibleThreads]
   )
   const [collapsed, setCollapsed] = useState(false)
-  const now = useNow()
+  const now = useNow(ELAPSED_TICK_MS, groups.length > 0)
   const label = t('herdr.agents.title', 'Agents')
   return (
     <section data-herdr-agents="" aria-label={label} className="herdr-agents">
