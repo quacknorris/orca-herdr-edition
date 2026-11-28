@@ -22,6 +22,7 @@ Keep these edits tiny; on a rebase conflict, re-apply them by hand.
 | `src/main/updater/lifecycle/updater-remote-status.ts`                                | Same gate: remote servers see this build as non-updatable                                                                                                   |
 | `src/main/updater/nudges/updater-nudge.ts`                                           | Same gate: no update nudges                                                                                                                                 |
 | `src/main/updater/releases/updater-build-selection.ts`                               | Same gate: no pinned-build installs                                                                                                                         |
+| `config/scripts/component-fixtures/fixture-page-runner.mjs`                          | Grows the capture viewport for fixtures taller than 900px (the Herdr sidebar fixture); otherwise shots were cut at the bottom                               |
 | `.gitignore`                                                                         | Allows `docs/herdr-fork/` (patch list and screenshots) past the `docs/**` ignore                                                                            |
 
 `appId` (`com.stablyai.orca`) and the userData directory are unchanged, so the fork shares
