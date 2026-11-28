@@ -374,24 +374,28 @@
 [data-sidebar-style='herdr'] .herdr-statusbar {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   height: 28px;
-  padding: 0 12px;
+  flex: none;
+  padding: 0 10px;
   overflow: hidden;
   border-top: 1px solid var(--herdr-line);
   font-size: 11.8px;
   color: var(--herdr-muted);
   white-space: nowrap;
 }
+/* Machine and branch give up width first, down to a readable stub; the counts never shrink. */
 [data-sidebar-style='herdr'] .herdr-statusbar-item {
   display: inline-flex;
-  min-width: 0;
+  flex: 0 1 auto;
+  min-width: 3.5em;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
-/* Machine and branch truncate first; the agent counts always stay readable. */
 [data-sidebar-style='herdr'] .herdr-statusbar-item[data-herdr-statusbar-agents] {
   flex: none;
+  min-width: auto;
+  margin-left: auto;
 }
 [data-sidebar-style='herdr'] .herdr-statusbar-needs {
   color: var(--herdr-needs-you);
