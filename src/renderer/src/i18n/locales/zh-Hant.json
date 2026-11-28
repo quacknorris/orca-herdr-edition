@@ -2236,8 +2236,7 @@
         "title": "分頁"
       },
       "about": {
-        "title": "Orca 更新",
-        "version": "Orca {{version}}"
+        "title": "Orca 更新"
       },
       "inlineBlameTitle": "行內 git blame",
       "diffFileEncoding": "檔案編碼",
@@ -9631,7 +9630,6 @@
         },
         "GeneralUpdateSettingsSection": {
           "02dc082e70": "無法開始更新下載。",
-          "ceb579abaf": "檢查應用程式更新並安裝較新的 Orca 版本。",
           "6d27bd46e3": "檢查更新",
           "externallyManagedVersionAvailable": "版本 {{version}} 已可使用。Orca 無法自行安裝此版本，請透過系統的套件管理程式更新。"
         },
