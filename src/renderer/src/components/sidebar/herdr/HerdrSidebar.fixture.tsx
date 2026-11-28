@@ -5,7 +5,6 @@ import type { Worktree } from '../../../../../shared/worktree/types'
 import { composeWorktreeHostIdentity } from '../../../../../shared/worktree/host-qualified-identity'
 import { RepoMark } from '@/components/repo/RepoMark'
 import WorktreeCard from '../workspace-card/surface/WorktreeCard'
-import { getWorkspaceReferenceRequest } from '../workspace-card/review/workspace-reference-details'
 import * as rows from '../worktree-list/rows/indentation'
 import {
   FIXTURE_REPO,
@@ -16,6 +15,7 @@ import {
 import { HerdrMachineRows } from './HerdrMachineRows'
 import { HerdrAgentsSection } from './HerdrAgentsSection'
 import { HerdrStatusBar } from './HerdrStatusBar'
+import { seedHerdrBranchReviews } from './herdr-branch-review-seed'
 import './herdr-sidebar.css'
 
 const WIDTH = 300
@@ -37,7 +37,12 @@ const SEEDS: WorkspaceSeed[] = [
   {
     id: 'wt-merged',
     name: 'sidebar-herdr-look',
-    agents: [{ agentType: 'claude', state: 'done', minutesAgo: 18, message: 'Opened the PR' }]
+    agents: [{ agentType: 'claude', state: 'done', minutesAgo: 18, message: 'PR merged' }]
+  },
+  {
+    id: 'wt-open',
+    name: 'machine-rows',
+    agents: [{ agentType: 'codex', state: 'done', minutesAgo: 6, message: 'Opened the PR' }]
   },
   {
     id: 'wt-parent',
@@ -60,12 +65,6 @@ const REPO = {
     remoteUrl: 'https://github.com/example/sample.git'
   }
 }
-const MERGED_PR = {
-  provider: 'github' as const,
-  type: 'pr' as const,
-  number: 4821,
-  url: 'https://github.com/example/sample/pull/4821'
-}
 const PINNED = new Set(['wt-main'])
 const now = Date.now()
 const worktrees = new Map<string, Worktree>(
@@ -77,8 +76,7 @@ const worktrees = new Map<string, Worktree>(
         ...worktree,
         isPinned: PINNED.has(seed.id),
         isMainWorktree: seed.id === 'wt-main',
-        ...(seed.id === 'wt-main' ? { branch: 'main' } : {}),
-        ...(seed.id === 'wt-merged' ? { linkedItems: [MERGED_PR] } : {})
+        ...(seed.id === 'wt-main' ? { branch: 'main' } : {})
       }
     ]
   })
@@ -86,28 +84,19 @@ const worktrees = new Map<string, Worktree>(
 
 function setup(): void {
   seedWorkspaces(SEEDS, now)
-  const merged = worktrees.get('wt-merged')!
   useAppStore.setState((state) => ({
     repos: [REPO],
     worktreesByRepo: { ...state.worktreesByRepo, [FIXTURE_REPO.id]: [...worktrees.values()] },
-    activeWorktreeId: 'wt-main',
-    hostedReviewCache: {
-      ...state.hostedReviewCache,
-      [getWorkspaceReferenceRequest(MERGED_PR, merged, REPO).key]: {
-        fetchedAt: now,
-        data: {
-          provider: 'github',
-          number: MERGED_PR.number,
-          title: 'Herdr look for the sidebar',
-          url: MERGED_PR.url,
-          state: 'merged',
-          status: 'success',
-          updatedAt: new Date(now).toISOString(),
-          mergeable: 'MERGEABLE'
-        }
-      }
-    }
+    activeWorktreeId: 'wt-main'
   }))
+  seedHerdrBranchReviews(
+    REPO,
+    [
+      { worktree: worktrees.get('wt-merged')!, number: 4821, state: 'merged' },
+      { worktree: worktrees.get('wt-open')!, number: 4830, state: 'open' }
+    ],
+    now
+  )
 }
 
 function GroupLabel({ children }: { children: React.ReactNode }): React.JSX.Element {
@@ -183,6 +172,7 @@ function Sidebar({ herdr }: { herdr: boolean }): React.JSX.Element {
       <ProjectHeader />
       <Card id="wt-needs" />
       <Card id="wt-merged" />
+      <Card id="wt-open" />
       <Card id="wt-parent">
         <Card id="wt-child" nested />
       </Card>
