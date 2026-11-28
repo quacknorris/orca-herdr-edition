@@ -3,6 +3,9 @@ import { Check, Monitor, Server } from 'lucide-react'
 import { useAppStore } from '@/store'
 import { useTranslate } from '@/i18n/use-translate'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { useBoundedHostRows } from '@/components/host-picker/use-bounded-host-rows'
+import { HostListSearchField } from '@/components/host-picker/HostListSearchField'
+import { HostListOverflowNote } from '@/components/host-picker/HostListOverflowNote'
 import type { ExecutionHostHealth } from '../../../../../shared/execution-host/execution-host-health'
 import { useHerdrMachines, type HerdrMachineRow } from './use-herdr-machines'
 
@@ -13,21 +16,22 @@ export function HerdrMachineRows(): React.JSX.Element | null {
   const machines = useHerdrMachines()
   const scope = useAppStore((s) => s.workspaceHostScope)
   const setScope = useAppStore((s) => s.setWorkspaceHostScope)
+  const rows = useBoundedHostRows(machines)
   if (machines.length === 0) {
     return null
   }
   return (
     <div className="herdr-machines" data-herdr-machines="">
-      {machines.map((machine) => (
+      {rows.searchable ? <HostListSearchField value={rows.query} onChange={rows.setQuery} /> : null}
+      {rows.shown.map((row) => (
         <HerdrMachine
-          key={machine.hostId}
-          machine={machine}
-          scoped={scope === machine.hostId}
-          onToggle={() =>
-            setScope(scope === machine.hostId ? 'all' : (machine.hostId as typeof scope))
-          }
+          key={row.id}
+          machine={row}
+          scoped={scope === row.id}
+          onToggle={() => setScope(scope === row.id ? 'all' : row.id)}
         />
       ))}
+      <HostListOverflowNote hiddenCount={rows.hiddenCount} />
     </div>
   )
 }
