@@ -1,0 +1,242 @@
+/*
+ * Herdr edition component classes, declared as Tailwind utilities so the class checker knows them.
+ * Only Herdr components use them, and those render only when the sidebar style is Herdr.
+ */
+
+@utility herdr-machines {
+  display: flex;
+  flex-direction: column;
+  padding: 0 8px 2px;
+}
+
+@utility herdr-machine {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 11px;
+  color: var(--herdr-dim);
+  text-align: left;
+  &:hover {
+    background: var(--herdr-hover);
+    color: var(--herdr-muted);
+  }
+  &[aria-pressed='true'] {
+    background: var(--herdr-selected);
+    color: var(--herdr-fg);
+  }
+}
+
+@utility herdr-machine-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@utility herdr-idle-ring {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--herdr-idle);
+}
+
+@utility herdr-done-dot {
+  display: block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--herdr-done);
+}
+
+@utility herdr-working-dot {
+  display: block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--herdr-working);
+}
+
+@utility herdr-count {
+  font-size: 11px;
+  color: var(--herdr-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+@utility herdr-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: var(--herdr-muted);
+  &:hover {
+    background: var(--herdr-hover);
+    color: var(--herdr-fg);
+  }
+}
+
+@utility herdr-agents {
+  display: flex;
+  flex-direction: column;
+  max-height: 38vh;
+  border-top: 1px solid var(--herdr-line);
+}
+
+@utility herdr-agents-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 41px;
+  padding: 0 10px 0 16px;
+}
+
+@utility herdr-agents-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--herdr-dim);
+}
+
+@utility herdr-agents-list {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 8px 6px;
+}
+
+@utility herdr-agent-group {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 8px;
+  font-size: 11px;
+  color: var(--herdr-dim);
+}
+
+@utility herdr-agent-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--herdr-fg);
+  text-align: left;
+  &:hover {
+    background: var(--herdr-hover);
+  }
+  &[data-selected] {
+    background: var(--herdr-selected);
+  }
+  &[data-herdr-bucket='idle'] .herdr-agent-name {
+    color: var(--herdr-muted);
+  }
+  &[data-unread] .herdr-agent-name {
+    font-weight: 600;
+  }
+}
+
+@utility herdr-agent-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@utility herdr-agent-space {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  color: var(--herdr-dim);
+}
+
+@utility herdr-unread-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--herdr-unread);
+}
+
+@utility herdr-elapsed {
+  flex: none;
+  font-size: 11px;
+  color: var(--herdr-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+@utility herdr-status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+}
+
+@utility herdr-needs-you {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--herdr-needs-you-surface);
+  color: var(--herdr-needs-you);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+@utility herdr-empty {
+  padding: 4px 8px 10px;
+  font-size: 11.5px;
+  color: var(--herdr-dim);
+}
+
+@utility herdr-statusbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 28px;
+  flex: none;
+  padding: 0 10px;
+  overflow: hidden;
+  border-top: 1px solid var(--herdr-line);
+  font-size: 11.8px;
+  color: var(--herdr-muted);
+  white-space: nowrap;
+}
+
+@utility herdr-statusbar-item {
+  display: inline-flex;
+  flex: 0 1 auto;
+  min-width: 3.5em;
+  align-items: center;
+  gap: 4px;
+  &[data-herdr-statusbar-agents] {
+    flex: none;
+    min-width: auto;
+    margin-left: auto;
+  }
+}
+
+@utility herdr-statusbar-needs {
+  color: var(--herdr-needs-you);
+}
