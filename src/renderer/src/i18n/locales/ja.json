@@ -770,8 +770,7 @@
         "title": "タブ"
       },
       "about": {
-        "title": "Orca のアップデート",
-        "version": "Orca {{version}}"
+        "title": "Orca のアップデート"
       },
       "inlineBlameTitle": "インライン Git blame",
       "inlineBlameDescription": "カーソル行を最後に変更した人と日時を、行の末尾に表示します。",
@@ -8822,7 +8821,6 @@
         },
         "GeneralUpdateSettingsSection": {
           "02dc082e70": "アップデートのダウンロードを開始できませんでした。",
-          "ceb579abaf": "アプリのアップデートを確認し、新規 Orca バージョンをインストールします。",
           "6d27bd46e3": "アップデートをチェックする",
           "externallyManagedVersionAvailable": "バージョン {{version}} が利用できます。このバージョンは Orca からインストールできないため、システムのパッケージマネージャーで更新してください。"
         },

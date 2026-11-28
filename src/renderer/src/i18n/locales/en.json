@@ -1585,8 +1585,7 @@
         "title": "Tabs"
       },
       "about": {
-        "title": "Orca Updates",
-        "version": "Orca {{version}}"
+        "title": "Orca Updates"
       },
       "inlineBlameTitle": "Inline git blame",
       "inlineBlameDescription": "Show who last changed the cursor line, and when, at the end of the line.",
@@ -9917,7 +9916,6 @@
         },
         "GeneralUpdateSettingsSection": {
           "02dc082e70": "Could not start the update download.",
-          "ceb579abaf": "Check for app updates and install a newer Orca version.",
           "6d27bd46e3": "Check for updates",
           "externallyManagedVersionAvailable": "Version {{version}} is available. Update Orca through your system package manager — Orca cannot install this release itself."
         },
@@ -31951,6 +31949,44 @@
       "submenuNote": "Not officially supported. Enabled at your discretion.",
       "turnOff": "Turn off usage",
       "turnOnAction": "Turn on…"
+    }
+  },
+  "herdr": {
+    "settings": {
+      "sidebarStyle": {
+        "keyword": "herdr",
+        "keywordStyle": "style",
+        "label": "Sidebar style",
+        "description": "Herdr draws the left sidebar with compact spaces, an Agents section and a status bar. Orca restores the upstream look.",
+        "herdr": "Herdr",
+        "orca": "Orca"
+      },
+      "updates": {
+        "disabled": "Automatic updates are off in the Herdr edition; install new builds from the fork releases."
+      }
+    },
+    "sidebar": {
+      "spaces": "Spaces"
+    },
+    "agents": {
+      "needsYou": "Needs you",
+      "working": "Working",
+      "done": "Done",
+      "idle": "Idle",
+      "title": "Agents",
+      "openActivity": "Open the full agents view",
+      "empty": "No agents running"
+    },
+    "machines": {
+      "online": "Online",
+      "offline": "Not connected",
+      "showAll": "Show workspaces on every machine",
+      "scope": "Show only workspaces on {{machine}}",
+      "thisComputer": "This computer"
+    },
+    "statusBar": {
+      "agents": "{{count}} agents",
+      "needsYou": "· {{count}} need you"
     }
   }
 }
