@@ -37,8 +37,8 @@ Every upstream file the fork touches is listed in [docs/herdr-fork/PATCHES.md](d
 ## Screenshots
 
 These come from the component fixture `sidebar/herdr/HerdrSidebar`, which renders Orca's real
-workspace cards. The rows show a pinned active main worktree, a workspace that needs you, a linked
-merged PR, a nested child, a sleeping workspace, the Agents section and the status bar. Regenerate
+workspace cards. The rows show a pinned active main worktree, a workspace that needs you, a merged
+PR and an open PR (Orca's PR-state glyphs in the status lane), a nested child, a sleeping workspace, the Agents section and the status bar. Regenerate
 them with
 `pnpm fixtures:shot sidebar/herdr/HerdrSidebar --theme both --scale 2 --out docs/herdr-fork/screenshots`.
 
@@ -75,6 +75,12 @@ CSC_IDENTITY_AUTO_DISCOVERY=false pnpm exec electron-builder --config config/ele
 CI does the same in `.github/workflows/herdr-mac-build.yml`. It runs on pushes to `herdr`, on
 `herdr-v*` tags (which also publish a release) and on manual dispatch. It also attaches dark and
 light smoke screenshots of the sidebar.
+
+A `checks` job (ubuntu-latest) gates the mac build. It runs `pnpm tc:web`, `pnpm tc:node`,
+`pnpm tc:cli`, `pnpm lint` (changed-code steps diff against `v1.4.280`) and the unit tests in every
+folder the fork touches: sidebar (incl. Herdr), settings appearance/updates, updater, GPU startup
+(About), shared settings and `src/shared/herdr-edition`. A full typecheck needs more memory than a
+16 GB dev box spares, so these run in CI rather than locally.
 
 ## Rebase policy
 
