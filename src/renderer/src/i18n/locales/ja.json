@@ -764,8 +764,7 @@
         "title": "タブ"
       },
       "about": {
-        "title": "バージョン情報",
-        "version": "Orca {{version}}"
+        "title": "バージョン情報"
       },
       "inlineBlameTitle": "インライン Git blame",
       "inlineBlameDescription": "カーソル行を最後に変更した人と日時を、行の末尾に表示します。",
@@ -8792,7 +8791,6 @@
         "GeneralUpdateSettingsSection": {
           "8a52ca1d02": "リリースノート",
           "02dc082e70": "アップデートのダウンロードを開始できませんでした。",
-          "ceb579abaf": "アプリのアップデートを確認し、新規 Orca バージョンをインストールします。",
           "bd79d412f0": "更新チェックに失敗しました。 {{value0}}",
           "b9ad70c30d": "アップデートエラー。 {{value0}}",
           "f40d88390d": "最新バージョンを使用しています。",
