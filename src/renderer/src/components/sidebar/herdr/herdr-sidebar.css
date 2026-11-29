@@ -1,0 +1,191 @@
+/*
+ * Herdr edition: the left sidebar drawn in Herdr's style (https://herdr.dev, Apache-2.0).
+ * Everything is scoped to [data-sidebar-style='herdr'], which the sidebar root only sets when
+ * Settings → Appearance → Sidebar style is Herdr; with Orca selected none of this applies.
+ * Orca's own tokens are remapped inside the scope so every upstream row, badge and menu follows.
+ * The tinted sidebar's inline variables still win on the root, so a tint keeps its color.
+ */
+
+/* Light counterpart, derived from Herdr's dark tokens (same roles, inverted lightness). */
+[data-sidebar-style='herdr'] {
+  --herdr-sidebar: #f6f6f7;
+  --herdr-fg: #1c1d20;
+  --herdr-muted: #5d5f64;
+  --herdr-dim: #8b8d92;
+  --herdr-line: #e4e5e8;
+  --herdr-hover: rgb(0 0 0 / 0.04);
+  --herdr-selected: rgb(0 0 0 / 0.065);
+  --herdr-working: #2f6fdf;
+  --herdr-needs-you: #c2770f;
+  --herdr-needs-you-surface: rgb(242 163 60 / 0.18);
+  --herdr-done: #1f9a62;
+  --herdr-idle: #8b8d92;
+  --herdr-dirty: #a8862f;
+  --herdr-unread: #4f7fc0;
+}
+
+/* Measured from Herdr's default dark theme. */
+.dark [data-sidebar-style='herdr'] {
+  --herdr-sidebar: #101114;
+  --herdr-fg: #eeeeef;
+  --herdr-muted: #98999b;
+  --herdr-dim: #696a6d;
+  --herdr-line: #1f2125;
+  --herdr-hover: rgb(255 255 255 / 0.055);
+  --herdr-selected: rgb(255 255 255 / 0.09);
+  --herdr-working: #76a8ff;
+  --herdr-needs-you: #f2a33c;
+  --herdr-needs-you-surface: rgb(242 163 60 / 0.15);
+  --herdr-done: #4cc48c;
+  --herdr-idle: #696a6d;
+  --herdr-dirty: #d8be87;
+  --herdr-unread: #96b2d7;
+}
+
+[data-sidebar-style='herdr'] {
+  --worktree-sidebar: var(--herdr-sidebar);
+  --worktree-sidebar-foreground: var(--herdr-fg);
+  --worktree-sidebar-accent: color-mix(in srgb, var(--herdr-fg) 9%, var(--herdr-sidebar));
+  --worktree-sidebar-accent-foreground: var(--herdr-fg);
+  --worktree-sidebar-border: var(--herdr-line);
+  --worktree-sidebar-section-divider: var(--herdr-line);
+  --worktree-sidebar-ring: var(--herdr-dim);
+  --worktree-sidebar-active: var(--herdr-selected);
+  --worktree-sidebar-active-border: transparent;
+  --sidebar: var(--herdr-sidebar);
+  --sidebar-foreground: var(--herdr-fg);
+  --sidebar-accent: color-mix(in srgb, var(--herdr-fg) 9%, var(--herdr-sidebar));
+  --sidebar-accent-foreground: var(--herdr-fg);
+  --sidebar-border: var(--herdr-line);
+  --muted-foreground: var(--herdr-muted);
+  /* Herdr's status palette: blue working spinner, orange needs-you, green done. */
+  --agent-working: var(--herdr-working);
+  --color-agent-working: var(--herdr-working);
+  --agent-question: var(--herdr-needs-you);
+  --color-emerald-500: var(--herdr-done);
+  --unread: var(--herdr-unread);
+  font-family: 'Geist', var(--app-font-family, system-ui), sans-serif;
+  font-size: 13px;
+  color: var(--herdr-fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Section headers ("Spaces", "Bots"): 31px, 11.5px/500, dim. */
+[data-sidebar-style='herdr'] .group\/sidebar-header {
+  height: 31px;
+  margin-top: 2px;
+  padding: 0 10px 0 8px;
+}
+[data-sidebar-style='herdr'] [data-sidebar-section-title] {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--herdr-dim);
+}
+
+/* Top navigation (Search, Tasks, Automations, Mobile…) as quiet 28px rows. */
+[data-sidebar-style='herdr'] [data-contextual-tour-target='sidebar-navigation'] {
+  gap: 1px;
+  padding: 6px 8px 2px;
+}
+[data-sidebar-style='herdr'] [data-contextual-tour-target='sidebar-navigation'] button {
+  min-height: 28px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--herdr-muted);
+}
+[data-sidebar-style='herdr'] [data-contextual-tour-target='sidebar-navigation'] button:hover {
+  background: var(--herdr-hover);
+}
+[data-sidebar-style='herdr']
+  [data-contextual-tour-target='sidebar-navigation']
+  button[aria-current='page'] {
+  background: var(--herdr-selected);
+  color: var(--herdr-fg);
+}
+
+/* Host section headers (explicit host filters) read as machine rows too. */
+[data-sidebar-style='herdr'] .group\/host-header {
+  height: 26px;
+  gap: 7px;
+  border-color: transparent;
+  border-radius: 7px;
+  background: transparent;
+  font-size: 11px;
+  color: var(--herdr-dim);
+}
+[data-sidebar-style='herdr'] .group\/host-header:hover {
+  background: var(--herdr-hover);
+}
+
+/* Project headers: Herdr space rows, 30px, radius 8, gap 9, 18px avatar. */
+[data-sidebar-style='herdr'] [data-repo-header-id],
+[data-sidebar-style='herdr'] [data-project-group-header-id] {
+  height: 30px;
+  gap: 9px;
+  border-radius: 8px;
+}
+[data-sidebar-style='herdr'] [data-repo-header-id]:hover,
+[data-sidebar-style='herdr'] [data-project-group-header-id]:hover {
+  background: var(--herdr-hover);
+}
+[data-sidebar-style='herdr'] [data-repo-header-id] .text-\[13px\].font-semibold,
+[data-sidebar-style='herdr'] [data-project-group-header-id] .text-\[13px\].font-semibold {
+  font-weight: 500;
+  color: var(--herdr-fg);
+}
+[data-sidebar-style='herdr'] [data-repo-header-id] .size-4.rounded-\[4px\],
+[data-sidebar-style='herdr'] [data-repo-header-id] .size-4.rounded-\[4px\] > span {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+/* Status, PR and pinned group headers: Herdr's 11px dim group labels. */
+[data-sidebar-style='herdr']
+  [data-worktree-sticky-header]
+  > [role='button']:not([data-repo-header-id]):not([data-project-group-header-id])
+  .text-\[13px\] {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--herdr-dim);
+}
+
+/* Workspace rows: 30px minimum, radius 8, flat selected wash, no border or shadow. */
+[data-sidebar-style='herdr'] [data-worktree-card-surface] {
+  min-height: 30px;
+  border-color: transparent;
+  border-radius: 8px;
+  box-shadow: none;
+}
+[data-sidebar-style='herdr'] .worktree-sidebar-card-hover:hover {
+  background: var(--herdr-hover);
+}
+[data-sidebar-style='herdr'] [data-worktree-card-surface][data-worktree-card-active],
+[data-sidebar-style='herdr'] [data-worktree-family-segment='primary'] {
+  border-color: transparent;
+  background: var(--herdr-selected);
+  box-shadow: none;
+}
+/* Secondary card text (git info, times, badges) is Herdr's 11.5px dim. */
+[data-sidebar-style='herdr'] [data-worktree-card-surface] :is(.text-xs, .text-\[11px\]) {
+  font-size: 11.5px;
+}
+[data-sidebar-style='herdr'] [data-worktree-card-surface] .text-\[10px\] {
+  font-size: 10.5px;
+}
+
+/* Idle is a hollow 1.5px ring, not a filled grey dot. */
+[data-sidebar-style='herdr'] .bg-neutral-500\/40 {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--herdr-idle);
+}
+/* Herdr's spinner is a thin ring. */
+[data-sidebar-style='herdr'] .agent-working-spinner {
+  border-width: 1.5px;
+}

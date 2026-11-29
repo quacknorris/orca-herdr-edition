@@ -2461,8 +2461,7 @@
         "title": "Abas"
       },
       "about": {
-        "title": "Sobre",
-        "version": "Orca {{version}}"
+        "title": "Sobre"
       },
       "inlineBlameTitle": "Git blame em linha",
       "inlineBlameDescription": "Mostrar no fim da linha quem alterou por último a linha do cursor e quando.",
@@ -8678,7 +8677,6 @@
         "GeneralUpdateSettingsSection": {
           "8a52ca1d02": "Notas de versão",
           "02dc082e70": "Não foi possível iniciar o download da atualização.",
-          "ceb579abaf": "Verifica atualizações do app e instala uma versão mais recente do Orca.",
           "bd79d412f0": "Falha na verificação de atualização. {{value0}}",
           "b9ad70c30d": "Erro de atualização. {{value0}}",
           "f40d88390d": "Você está na versão mais recente.",
