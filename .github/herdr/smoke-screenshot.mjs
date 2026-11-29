@@ -7,6 +7,11 @@ import { build } from 'esbuild'
 import { _electron as electron } from '@playwright/test'
 
 const OVERALL_TIMEOUT_MS = 5 * 60_000
+const startedAt = Date.now()
+const log = (phase) =>
+  console.log(
+    `[smoke ${new Date().toISOString()} +${((Date.now() - startedAt) / 1000).toFixed(1)}s] ${phase}`
+  )
 const executablePath = resolve(
   process.env.ORCA_HERDR_APP ?? 'dist/mac-arm64/Orca.app/Contents/MacOS/Orca'
 )
@@ -16,7 +21,7 @@ mkdirSync(outDir, { recursive: true })
 let app = null
 // Why a hard watchdog: a launch or wait that never settles must not hold the runner until the job limit.
 const watchdog = setTimeout(() => {
-  console.error(`smoke timed out after ${OVERALL_TIMEOUT_MS / 1000}s; killing the app`)
+  log(`watchdog: timed out after ${OVERALL_TIMEOUT_MS / 1000}s; killing the app`)
   try {
     app?.process().kill('SIGKILL')
   } catch {}
@@ -53,10 +58,10 @@ function sampleRepo(root) {
   return repo
 }
 
+log('seed: start')
 const userDataDir = realpathSync(mkdtempSync(join(tmpdir(), 'orca-herdr-smoke-')))
-const homeDir = join(userDataDir, 'home')
-mkdirSync(homeDir, { recursive: true, mode: 0o700 })
 const profile = await completedOnboardingProfile()
+log('seed: onboarding profile built')
 try {
   profile.repos = [
     {
@@ -67,50 +72,80 @@ try {
       addedAt: Date.now()
     }
   ]
+  log('seed: sample repo with two worktrees created')
 } catch (error) {
-  console.warn(`sample workspaces skipped: ${error.message}`)
+  log(`seed: sample workspaces skipped: ${error.message}`)
 }
 writeFileSync(join(userDataDir, 'orca-data.json'), `${JSON.stringify(profile, null, 2)}\n`)
+log(`seed: profile written to ${userDataDir}`)
+
+let page = null
+let shot = 0
+async function windowShot(label) {
+  if (!page) {
+    return
+  }
+  const path = join(outDir, `${String(++shot).padStart(2, '0')}-${label}.png`)
+  log(`screenshot: ${label}`)
+  await page
+    .screenshot({ path, timeout: 20_000 })
+    .then(() => log(`screenshot: ${label} saved`))
+    .catch((error) => log(`screenshot: ${label} failed: ${error.message}`))
+}
 
 try {
+  log('launch: start')
+  // Why --user-data-dir: it is how upstream points an installed (packaged) app at a profile; the
+  // ORCA_E2E_* home isolation is for unpackaged dev launches and stalled the packaged build.
   app = await electron.launch({
     executablePath,
-    args: [],
-    env: {
-      ...process.env,
-      ORCA_BACKGROUND_LAUNCH: '1',
-      ORCA_E2E_HEADLESS: '1',
-      ORCA_E2E_USER_DATA_DIR: userDataDir,
-      ORCA_E2E_HOME_DIR: homeDir,
-      HOME: homeDir,
-      ORCA_DISABLE_MACOS_LOGIN_SHELL: '1'
-    },
+    args: [`--user-data-dir=${userDataDir}`],
+    env: { ...process.env, ORCA_BACKGROUND_LAUNCH: '1' },
     timeout: 120_000
   })
-  const page = await app.firstWindow({ timeout: 120_000 })
+  log('launch: done')
+  app.process().stdout?.on('data', (chunk) => process.stdout.write(`[app] ${chunk}`))
+  app.process().stderr?.on('data', (chunk) => process.stdout.write(`[app:err] ${chunk}`))
+  log('firstWindow: waiting')
+  page = await app.firstWindow({ timeout: 120_000 })
+  log('firstWindow: done')
+  await windowShot('first-window')
   await page.setViewportSize({ width: 1280, height: 800 })
-  await page.waitForLoadState('domcontentloaded')
+  log('wait: domcontentloaded')
+  await page
+    .waitForLoadState('domcontentloaded', { timeout: 30_000 })
+    .then(() => log('wait: domcontentloaded done'))
+    .catch((error) => log(`wait: domcontentloaded failed: ${error.message}`))
+  await windowShot('loaded')
   const sidebar = page.locator('#workspace-list-region[data-sidebar-style="herdr"]')
+  log('wait: herdr sidebar')
   const found = await sidebar
     .waitFor({ state: 'visible', timeout: 90_000 })
     .then(() => true)
     .catch(() => false)
+  log(`wait: herdr sidebar ${found ? 'visible' : 'not found'}`)
+  await windowShot('after-sidebar-wait')
   for (const colorScheme of ['dark', 'light']) {
     // Orca's default theme is "system", which follows prefers-color-scheme.
     await page.emulateMedia({ colorScheme })
     await page.waitForTimeout(800)
-    await page.screenshot({ path: join(outDir, `window-${colorScheme}.png`), timeout: 30_000 })
+    await windowShot(`window-${colorScheme}`)
     if (found) {
-      await sidebar.screenshot({
-        path: join(outDir, `sidebar-${colorScheme}.png`),
-        timeout: 30_000
-      })
+      log(`screenshot: sidebar-${colorScheme}`)
+      await sidebar
+        .screenshot({ path: join(outDir, `sidebar-${colorScheme}.png`), timeout: 20_000 })
+        .then(() => log(`screenshot: sidebar-${colorScheme} saved`))
+        .catch((error) => log(`screenshot: sidebar-${colorScheme} failed: ${error.message}`))
     }
   }
-  console.log(`herdr sidebar visible: ${found}`)
-  console.log(`screenshots written to ${outDir}`)
+  log(`done: herdr sidebar visible: ${found}; screenshots in ${outDir}`)
   process.exitCode = found ? 0 : 1
+} catch (error) {
+  log(`failed: ${error.message}`)
+  await windowShot('failure')
+  process.exitCode = 1
 } finally {
+  log('close: start')
   await Promise.race([
     app?.close().catch(() => {}),
     new Promise((done) => setTimeout(done, 20_000))
@@ -118,5 +153,6 @@ try {
   try {
     app?.process().kill('SIGKILL')
   } catch {}
+  log('close: done')
   clearTimeout(watchdog)
 }
