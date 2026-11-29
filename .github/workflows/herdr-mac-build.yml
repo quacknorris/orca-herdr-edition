@@ -157,6 +157,7 @@ jobs:
         run: pnpm exec playwright --version
 
       - name: Smoke screenshots
+        timeout-minutes: 10
         env:
           ORCA_HERDR_APP: dist/mac-arm64/Orca.app/Contents/MacOS/Orca
           ORCA_HERDR_SHOTS: herdr-smoke
