@@ -79,9 +79,9 @@ const SidebarHeader = React.memo(function SidebarHeader({
     ? t('appRail.activity', 'Activity')
     : herdr
       ? t('herdr.sidebar.spaces', 'Spaces')
-    : groupBy === 'repo'
-      ? t('dashboard.sidebar.projects', 'Projects')
-      : t('dashboard.sidebar.workspaces', 'Workspaces')
+      : groupBy === 'repo'
+        ? t('dashboard.sidebar.projects', 'Projects')
+        : t('dashboard.sidebar.workspaces', 'Workspaces')
   const activityLabel = t(
     agentsViewActive ? 'dashboard.sidebar.closeActivity' : 'dashboard.sidebar.openActivity',
     agentsViewActive ? 'Turn off activity view' : 'View activity'
