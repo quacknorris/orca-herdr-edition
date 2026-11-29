@@ -62,14 +62,14 @@ function renderHerdrCard(
   ).container
 }
 
-function openCardMenu(container: HTMLElement): ReturnType<typeof within> {
+async function openCardMenu(container: HTMLElement): Promise<ReturnType<typeof within>> {
   const title = container.querySelector('[data-worktree-title-inline-rename]')
   expect(title).not.toBeNull()
   fireEvent.contextMenu(title!)
-  return within(screen.getByRole('menu'))
+  return within(await screen.findByRole('menu'))
 }
 
-it('keeps the merged PR state, the unread alert and the pin/sleep/delete menu on a Herdr row', () => {
+it('keeps the merged PR state, the unread alert and the pin/sleep/delete menu on a Herdr row', async () => {
   const container = renderHerdrCard(
     {
       id: 'wt-merged',
@@ -81,7 +81,7 @@ it('keeps the merged PR state, the unread alert and the pin/sleep/delete menu on
   )
   expect(container.textContent).toContain('PR: Merged')
   expect(container.querySelector('[data-worktree-unread-alert]')).not.toBeNull()
-  const menu = openCardMenu(container)
+  const menu = await openCardMenu(container)
   for (const name of [/^Sleep$/, /^Unpin$/, /^Mark Read$/, /^Delete/, /^Edit Details/]) {
     expect(menu.getByRole('menuitem', { name })).toBeTruthy()
   }
@@ -99,10 +99,10 @@ it('keeps the open PR state on a Herdr row', () => {
   expect(container.textContent).toContain('PR checks: Passing')
 })
 
-it('keeps the sleeping dim and offers Pin on an unpinned sleeping Herdr row', () => {
+it('keeps the sleeping dim and offers Pin on an unpinned sleeping Herdr row', async () => {
   const container = renderHerdrCard({ id: 'wt-asleep', name: 'asleep', agents: [] })
   expect(container.querySelector('[data-worktree-sleeping-dim]')).not.toBeNull()
-  expect(openCardMenu(container).getByRole('menuitem', { name: /^Pin$/ })).toBeTruthy()
+  expect((await openCardMenu(container)).getByRole('menuitem', { name: /^Pin$/ })).toBeTruthy()
 })
 
 it('never hides upstream sidebar content from the Herdr stylesheet', () => {
