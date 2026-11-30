@@ -77,14 +77,14 @@ CI does the same in `.github/workflows/herdr-mac-build.yml`. It runs on pushes t
 light smoke screenshots of the sidebar.
 
 A `checks` job (ubuntu-latest) gates the mac build. It runs `pnpm tc:web`, `pnpm tc:node`,
-`pnpm tc:cli`, `pnpm lint` (changed-code steps diff against `v1.4.282`) and the unit tests in every
+`pnpm tc:cli`, `pnpm lint` (changed-code steps diff against `v1.4.298`) and the unit tests in every
 folder the fork touches: sidebar (incl. Herdr), settings appearance/updates, updater, GPU startup
 (About), shared settings and `src/shared/herdr-edition`. A full typecheck needs more memory than a
 16 GB dev box spares, so these run in CI rather than locally.
 
 ## Rebase policy
 
-The fork tracks upstream release tags, not `main`. It is currently based on `v1.4.282`. To move to a
+The fork tracks upstream release tags, not `main`. It is currently based on `v1.4.298`. To move to a
 new tag, follow [docs/herdr-fork/SYNC.md](docs/herdr-fork/SYNC.md). Conflicts should only show up
 in the files listed in `docs/herdr-fork/PATCHES.md`. When the rebase is done, push a
 `herdr-v<orca-version>.<n>` tag to build and publish.

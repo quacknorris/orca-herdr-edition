@@ -1,6 +1,6 @@
 # Syncing the Herdr edition with a new Orca release
 
-The fork is a stack of `herdr` commits on top of an upstream release tag. Current base: `v1.4.282`.
+The fork is a stack of `herdr` commits on top of an upstream release tag. Current base: `v1.4.298`.
 In the steps below, `OLD` is the current base tag and `NEW` is the release you are moving to.
 
 ## 1. Rebase
