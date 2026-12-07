@@ -79,8 +79,9 @@ it('keeps the merged PR state, the unread alert and the pin/sleep/delete menu on
     },
     { isPinned: true, pr: { number: 4821, state: 'merged' } }
   )
-  expect(container.textContent).toContain('PR: Merged')
-  expect(container.querySelector('[data-worktree-unread-alert]')).not.toBeNull()
+  expect(within(container).getByRole('link', { name: 'PR: Merged' })).toBeTruthy()
+  const title = container.querySelector<HTMLElement>('[data-worktree-title-inline-rename]')
+  expect(within(title!).getByText('Unread:')).toBeTruthy()
   const menu = await openCardMenu(container)
   for (const name of [/^Sleep$/, /^Unpin$/, /^Mark Read$/, /^Delete/, /^Edit Details/]) {
     expect(menu.getByRole('menuitem', { name })).toBeTruthy()
@@ -96,7 +97,7 @@ it('keeps the open PR state on a Herdr row', () => {
     },
     { pr: { number: 4830, state: 'open' } }
   )
-  expect(container.textContent).toContain('PR checks: Passing')
+  expect(within(container).getByRole('link', { name: 'PR checks: Passing' })).toBeTruthy()
 })
 
 it('keeps the sleeping dim and offers Pin on an unpinned sleeping Herdr row', async () => {
